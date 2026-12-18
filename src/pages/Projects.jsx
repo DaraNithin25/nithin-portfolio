@@ -1,91 +1,51 @@
+const projects = [
+  {
+    number: "01",
+    title: "Smart Ration Queue",
+    description: "A web application focused on improving the ration distribution experience, with separate frontend and backend repositories.",
+    stack: "Web application · Frontend / Backend",
+    repository: "https://github.com/DaraNithin25/smart-ration-queue-frontend",
+    label: "Explore repository",
+  },
+  {
+    number: "02",
+    title: "Faculty Management",
+    description: "A faculty management application with a dedicated frontend repository. Explore the source to see its implementation.",
+    stack: "Frontend · Web application",
+    repository: "https://github.com/DaraNithin25/faculty-management-frontend",
+    label: "Explore repository",
+  },
+  {
+    number: "03",
+    title: "SkillBridge",
+    description: "A software project in the portfolio. Visit the repository to explore its source code and current project details.",
+    stack: "Development project",
+    repository: "https://github.com/DaraNithin25/SkillBridge",
+    label: "Explore repository",
+  },
+]
+
 function Projects() {
   return (
-    <main className="mx-auto flex min-h-[calc(100vh-88px)] w-full max-w-6xl items-center px-6 py-12 lg:px-8">
-
-      <div className="w-full">
-
-        {/* TITLE */}
-        <div className="mb-12">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-cyan-400">
-            Things I've Built
-          </p>
-
-          <h1 className="text-6xl font-black leading-[0.9] tracking-[-0.04em]">
-            My
-            <br />
-            <span className="text-white/85">Projects</span>
-            <span className="text-cyan-400">.</span>
-          </h1>
-        </div>
-
-
-        {/* PROJECTS */}
-        <div className="grid gap-5 lg:grid-cols-3">
-
-          <Project
-            number="01"
-            title="AI Career Copilot"
-            description="An AI-powered platform designed to help students with career preparation, skill development and career guidance."
-            tech="React • Node.js • AI"
-          />
-
-          <Project
-            number="02"
-            title="Medicine Reminder"
-            description="A full-stack application that helps users manage medicines, reminders and schedules."
-            tech="React • Node.js • MySQL"
-          />
-
-          <Project
-            number="03"
-            title="KisanSetu"
-            description="A platform connecting farmers and buyers with role-based functionality for managing agricultural products."
-            tech="React • Node.js • MySQL"
-          />
-
-        </div>
-
+    <main className="mx-auto min-h-[calc(100vh-88px)] w-full max-w-7xl px-5 py-20 sm:px-8">
+      <div className="mb-12 max-w-2xl">
+        <p className="eyebrow"><span className="eyebrow-line" /> SELECTED WORK</p>
+        <h1 className="section-heading mt-6">Things I've<br /><span>built</span><b>.</b></h1>
+        <p className="mt-6 max-w-xl text-sm leading-7 text-white/50">A selection of projects and experiments. Open a repository to explore the source code and technical details.</p>
       </div>
-
+      <div className="grid gap-5 lg:grid-cols-3">
+        {projects.map((project) => (
+          <article key={project.number} className="project-card group">
+            <div className="flex items-center justify-between"><span className="project-number">{project.number}</span><span className="project-mark">↗</span></div>
+            <h2 className="mt-10 text-2xl font-bold tracking-tight">{project.title}</h2>
+            <p className="mt-4 min-h-24 text-sm leading-7 text-white/55">{project.description}</p>
+            <p className="mt-7 text-[10px] font-bold uppercase tracking-[.16em] text-violet-200/65">{project.stack}</p>
+            <a href={project.repository} target="_blank" rel="noopener noreferrer" className="project-link mt-7">{project.label} <span>↗</span></a>
+          </article>
+        ))}
+      </div>
     </main>
-  );
+  )
 }
 
-
-function Project({ number, title, description, tech }) {
-  return (
-    <div className="group rounded-3xl border border-white/10 bg-white/[0.025] p-7 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40">
-
-      <div className="flex items-center justify-between">
-
-        <span className="text-sm font-bold text-cyan-400">
-          {number}
-        </span>
-
-        <span className="text-white/20 transition group-hover:text-cyan-400">
-          ↗
-        </span>
-
-      </div>
-
-
-      <h2 className="mt-8 text-2xl font-bold">
-        {title}
-      </h2>
-
-
-      <p className="mt-4 text-sm leading-7 text-white/50">
-        {description}
-      </p>
-
-
-      <p className="mt-6 text-xs font-medium uppercase tracking-wider text-white/35">
-        {tech}
-      </p>
-
-    </div>
-  );
-}
-
-
-export default Projects;
+export default Projects
