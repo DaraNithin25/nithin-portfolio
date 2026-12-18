@@ -64,7 +64,7 @@ function Contact({
           <div className="mt-7 flex flex-wrap gap-3">
 
             <a
-              href="https://github.com/"
+              href="https://github.com/DaraNithin25"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-semibold transition hover:border-cyan-400/40 hover:bg-cyan-400/10 hover:text-cyan-400"
